@@ -1,0 +1,48 @@
+name: Update project visuals
+
+'on':
+  schedule:
+    - cron: '23 4 * * 1'
+  workflow_dispatch:
+  push:
+    paths:
+      - visuals/project.json
+      - scripts/update_visuals.py
+      - .github/workflows/update-visuals.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: project-visuals-${{ github.event.repository.default_branch }}
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Check out current default branch
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Generate JSON, SVG and Markdown
+        run: python3 scripts/update_visuals.py
+
+      - name: Commit and publish changed visuals
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        shell: bash
+        run: |
+          git add -- visuals/generated/
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update project visuals'
+          git push origin "HEAD:refs/heads/$DEFAULT_BRANCH"

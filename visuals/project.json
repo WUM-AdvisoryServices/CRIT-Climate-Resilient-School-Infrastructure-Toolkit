@@ -1,0 +1,53 @@
+{
+  "project": "🌍 Climate-Resilient School Infrastructure Toolkit (CRIT)",
+  "audience": "Climate-vulnerable school communities and infrastructure teams",
+  "timezone": "Asia/Karachi",
+  "relevancy": {
+    "label": "Planning relevancy",
+    "start": null,
+    "end": null,
+    "priority_months": [],
+    "basis": "Dates and local priority months await confirmation in the published planning material.",
+    "colors": {
+      "high": "#166534",
+      "moderate": "#854d0e",
+      "low": "#475569"
+    }
+  },
+  "sdg": [
+    4,
+    13
+  ],
+  "demographics": {
+    "source": "README.md · planning assumptions pending field validation",
+    "accent": "#087f72",
+    "dimensions": [
+      {
+        "label": "Target groups",
+        "categories": [
+          {
+            "label": "Children in climate-vulnerable schools",
+            "percent": null
+          },
+          {
+            "label": "Governments and education planners",
+            "percent": null
+          },
+          {
+            "label": "Engineers, humanitarian actors and communities",
+            "percent": null
+          }
+        ]
+      },
+      {
+        "label": "Planned setting",
+        "categories": [
+          {
+            "label": "Schools in Pakistan, with emphasis on rural and underserved communities",
+            "percent": null
+          }
+        ]
+      }
+    ]
+  }
+}
