@@ -1,6 +1,6 @@
 # Planning relevancy assessment
 
-**Assessment date**  2026-12-27 (Asia/Karachi)
+**Assessment date**  2026-12-28 (Asia/Karachi)
 
 **Planning relevancy**  Dates pending
 
